@@ -96,3 +96,40 @@
 .journey .lookup{gap:4px}
 }
 @media print{.service :is(.desk,.trail,.guide,.paths,.more,button,.choice),.zr-top,.zr-mtop,.zr-foot{display:none}}
+.journey .intro h1{font-size:clamp(32px,4vw,56px)}
+.service .desk{display:block;background:var(--zr-well);border:0;overflow:visible}
+.service .controls form{margin-top:0}
+.service .controls,.service .tour,#result{max-width:920px;margin-inline:auto;min-width:0}
+.service .serviceIntro{text-align:center}
+.service .serviceIntro p{margin-inline:auto}
+.service .tour{padding:24px 0 0}
+.tour summary{cursor:pointer;font-weight:600;font-size:20px}
+.tour h3,.tour .stat,.service .choice,.service #result p,#tourBody{margin-top:12px}
+.tour .caption{margin-bottom:20px}
+.service #result h2{margin-bottom:18px;font-size:30px}
+.service #result .resultRow{margin-top:12px}
+.service .range,.findPlace{display:flex;align-items:end;gap:8px}
+.findPlace label{flex:1}
+.service fieldset{margin:0;padding:0;min-width:0;border:none}
+.service legend{font:600 16px/1.3 var(--zr-ui);margin-bottom:6px;padding:0}
+.service #plus{font-size:24px;padding:0;width:46px;height:46px}
+.service :is(#options,#quick,#chips):empty{display:none}
+.service #options button,.service .reset,#quick button,#chips button{font:500 16px/1.4 var(--zr-ui);background:none;border:none;color:inherit;text-align:left;padding:8px}
+.service #options button{display:flex;justify-content:space-between;align-items:center;width:100%;border-bottom:var(--rule);background:var(--zr-surface);gap:10px;padding:12px}
+.service #options small{color:var(--zr-ink2)}
+.service #options button:hover,.service #chips button{background:var(--zr-acc)}
+#chips button{margin:0 6px 12px 0;border-radius:4px}
+.service #quick button:hover,.service .reset:hover{text-decoration:underline}
+.service #quick button{padding-left:0;margin-right:8px;font-size:15px}
+.service #warning:not(:empty){padding:12px 0}
+.service :is(.choice,.resultRow,h2){overflow-wrap:anywhere}
+.service .whole:empty{display:none}
+@media(max-width:600px){
+.service .serviceIntro{text-align:left}
+.service .controls form{grid-template-columns:minmax(0,1fr)}
+.service .resultRow{gap:4px}
+.service .findPlace input::placeholder{font-size:14px}
+.service .tour summary{font-size:18px}
+.service #result h2{font-size:25px}
+.journey .intro h1{font-size:30px}
+}
