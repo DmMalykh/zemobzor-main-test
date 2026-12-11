@@ -20,8 +20,8 @@ const area=service==='area';
 function kindCode(k){return k==='garden'?'4|5':k==='all'?'':k}
 function mapData(place,filters){
   const {village,ll,...geo}=place?.patch||{};
-  const {kind,per,lpmin,lpmax,platform,amin,amax}=filters;
-  return {...geo,ll,lk:kindCode(kind),per,lpmin,lpmax,platform,area:amin||amax?`${amin}-${amax}`:''};
+  const {kind,per,lpmin,lpmax,amin,amax}=filters;
+  return {...geo,ll,lk:kindCode(kind),per,lpmin,lpmax,area:amin||amax?`${amin}-${amax}`:''};
 }
 function territory(p){
   const {region,rayon,village,cad_quarter}=p.patch;
@@ -123,10 +123,10 @@ function actions(){
 }
 function pick(){
   const p=places[selected[0]],v=mapData(p,data);
-  const range=(a,b,unit)=>[a?'от '+Number(a).toLocaleString('ru'): '',b?(unit==='соток'?'меньше ':'до ')+Number(b).toLocaleString('ru'):''].filter(Boolean).join(' ')+' '+unit;
+  const range=(a,b,unit)=>[a?'от '+Number(a).toLocaleString('ru'): '',b?'до '+Number(b).toLocaleString('ru'):''].filter(Boolean).join(' ')+' '+unit;
   const canCompare=['all','1','2','6'].includes(data.kind)&&p?.patch.region;
   return `<h2>${p?esc(p.name):'Вся Россия'} · ${label(f.kind)}</h2>`+
-    row('Источник',label(f.platform))+(v.area?row('Площадь',range(data.amin,data.amax,'соток')):'')+
+    (v.area?row('Площадь',range(data.amin,data.amax,'соток')):'')+
     (data.lpmin||data.lpmax?row('Цена',range(data.lpmin,data.lpmax,'₽')):'')+
     `<div class="choice">${link(mapLink(v),'Показать на карте',true)}${canCompare?`<a class="save" href="obzor-rayona.html?places=${encodeURIComponent(selected[0])}&kind=${data.kind}">Сделки по месту и виду →</a>`:''}</div>`+
     (canCompare?'<p class="caption">В обзоре сделок не применяются границы цены и площади из поиска предложений.</p>':'');
@@ -182,7 +182,7 @@ async function plot(){
   if(kn)html+=row('Кадастровый квартал',p.cad_quarter)+(district?row('Район',esc(district.name)):'');
   const map=link(mapLink(p),'Найти контур на карте');
   if(service==='check'){
-    return html+`<div class="story"><h3>Сколько земли останется под дом?</h3><p>Сначала сверьте категорию, ВРИ и площадь. Затем посмотрите, пересекают ли контур охранные зоны или зоны подтопления. По одному номеру нельзя подтвердить возможность строительства.</p></div>
+    return html+`<div class="story"><h3>Что выяснить до задатка</h3><p>Сверьте границы, категорию и ВРИ. Уточните, где можно строить и как подъехать к участку. Сопоставьте цену с рынком, запросите выписку ЕГРН и отдельно <a href="${site}/proverka-prodavca">проверьте продавца</a>.</p></div>
     <div class="choice">${link(site+'/reports/'+kn,'Открыть отчёт по участку',true)}${map}<a class="save" href="ocenka-uchastka.html?kn=${kn}">Оценить участок →</a></div>`;
   }
   if(data.size&&data.price)html+=row('Продавец просит за сотку',rub(data.price/data.size));
@@ -263,9 +263,6 @@ function tourRender(){
     tour.innerHTML=note+examples.map(([name,size,price],i)=>`<div class="resultRow"><strong>${name} · ${size} сот.</strong>${rub(price)}${button('plot-'+i,chosen.includes(i)?'Убрать':'Добавить к сравнению')}</div>`).join('')+
     (chosen.length<2?'<p>Добавьте хотя бы два предложения.</p>':chosen.map(i=>row(examples[i][0],rub(examples[i][2]/examples[i][1])+' за сотку')).join(''));return
   }
-  if(service==='check')tour.innerHTML=note+`<h3>Из 10 соток 7,8 вне отмеченных зон</h3><p>Охранная зона пересекает северную границу. Это повод проверить положение дома и въезда до задатка.</p>`+
-    row('Категория','ЗНП · населённые пункты')+row('ВРИ','ИЖС')+row('Площадь','1 000 м²')+row('Кадастровая стоимость','1 240 000 ₽')+row('Зона ПЗЗ','Ж-1')+row('Пересечение с зоной ЛЭП','220 м² · 22%')+row('Подтопление','Нужна проверка')+
-    '<p>В отчёте — границы зон, документы ПЗЗ и ограничения. Площадь вне отмеченных зон не равна площади застройки.</p>';
   if(service==='price')tour.innerHTML=note+'<h3>Оценка Земобзора · 10 соток</h3><div class="stat">1 920 000 ₽</div><p>Диапазон модели: 1,78–2,06 млн ₽. Продавец просит на 320 000 ₽ меньше оценки.</p>'+
     row('Цена продавца','1 600 000 ₽')+row('Медиана сделок · 6 продаж','198 000 ₽/сотка')+row('Объявления · 12 предложений','213 000 ₽/сотка')+row('Госторги · 3 старта продаж','158 000 ₽/сотка')+row('Торги по банкротству · 4 старта','146 000 ₽/сотка')+'<p>Стартовые цены и запросы продавцов — ориентиры, а не суммы состоявшихся сделок.</p>';
 }
@@ -329,7 +326,7 @@ catalog.then(c=>{
   }else if(previous&&!location.search){
     ({data,selected,notify}=previous);
     selected.forEach((id,i)=>places[id]??=previous.custom[i]);
-    Object.entries(data).forEach(([key,v])=>f[key].value=v);
+    Object.entries(data).forEach(([key,v])=>{if(f[key])f[key].value=v});
     saved=true;render(false);
   }
   if(f.where)showPlaces();

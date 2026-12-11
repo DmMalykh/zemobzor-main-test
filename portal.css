@@ -133,3 +133,13 @@
 .service #result h2{font-size:25px}
 .journey .intro h1{font-size:30px}
 }
+.home .zr-foot-cols{grid-template-columns:1fr 1fr 1fr 1.25fr;gap:32px}
+.home .zr-foot-cols a:hover{text-decoration:underline;text-underline-offset:4px}
+.service .facts4{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;border-block:var(--rule);padding:20px 0;gap:16px}
+.facts4 dt{font-size:15px;color:var(--zr-ink2)}
+.facts4 dd{font-weight:600;font-size:19px}
+.service #tourBody h2{font-size:clamp(25px,3vw,34px);margin:12px 0}
+.service #tourBody h2+p{line-height:1.55}
+.service .guide+.guide{margin-top:0}
+@media(max-width:900px){.home .zr-foot-cols,.service .facts4{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.home .zr-foot-cols{grid-template-columns:1fr;gap:24px}.service .facts4{grid-template-columns:1fr}.facts4 div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}.facts4 dd{font-size:16px}}
