@@ -1,0 +1,171 @@
+/* Шапка и подвал сайта — макет «Шапка, подвал и приложение — v3» (Дмитрий 10.11.2026: «В остальном Шапка и Подвал согласованы»).
+   Одни на главной «/», документах, «Как считаем», Земпаспорте (docs_pages.site_top/site_foot); карта /map — своя шапка (v2.css).
+   Списки раскрываются наведением и с клавиатуры (:hover/:focus-within), без галочки (Дмитрий 10.11 08:01); события — zr-top.js. */
+/* Ширина содержимого — 1160 (DS v2.3), поля 32 на ПК и 16 на телефоне. Размеры считаются с рамкой (border-box) на любой странице:
+   без этого шапка на страницах без общего «* { box-sizing }» (about, how, Земпаспорт) была 65 px, а список — 358 вместо 340
+   (ручная проверка 11.11.2026). */
+.zr-top, .zr-top *, .zr-foot, .zr-foot * { box-sizing: border-box; }
+.zr-top { position: relative; z-index: 30; height: 64px; display: flex; align-items: center; gap: 28px; padding: 0 max(32px, calc((100% - 1160px) / 2));
+  background: var(--zr-surface, #FFFFFF); border-bottom: 1px solid var(--zr-line, #D9DDD6); font-family: var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); }
+.zr-top .brand, .zr-foot .brand { display: flex; align-items: center; gap: 12px; color: var(--zr-ink, #0E1A24); text-decoration: none; white-space: nowrap;
+  font-size: inherit; }
+.zr-top .brand, .zr-top .zr-ni { flex-shrink: 0; }
+/* Знак и подпись — одни на любой странице: старые proto.css/start.css задают .brand svg 26 px и Literata (на /check знак был 26 px) */
+.zr-top .brand .brand-mark { width: 36px; height: 36px; stroke: none; }
+.zr-foot .brand .brand-mark { width: 22px; height: 22px; stroke: none; }
+.zr-top .brand .zr-wm b, .zr-foot .brand .zr-wm b { font: 600 16px/1.1 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); letter-spacing: 0; color: var(--zr-ink, #0E1A24); }
+/* надпись в шапке — 19 px жирным, как в макете «Логотип в контексте» 11.11 (Дмитрий 12.11: «Земобзор как будто крупнее было написано») */
+.zr-top .brand .zr-wm b { font: 700 18px/22px var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); letter-spacing: -.015em; }
+.zr-top .brand .zr-wm small { display: block; align-self: auto; padding: 0; font: 400 14px/1.1 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); color: var(--zr-ink2, #44525E); }
+/* ® — не мельче 11 px (браузер уменьшал sup до 9 px) */
+.zr-wm sup { font-size: 14px; line-height: 0; vertical-align: .35em; }
+.zr-wm { display: flex; flex-direction: column; line-height: 1.1; }
+.zr-wm b { font-size: 16px; font-weight: 600; color: var(--zr-ink, #0E1A24); }
+.zr-wm small { font-size: 14px; font-weight: 400; color: var(--zr-ink2, #44525E); }
+.brand-mark { flex: none; display: block; }
+/* знак без обводки на любой странице: старый proto.css карты обводит «.brand svg» линией 2,6 px — тёмная рамка (Дмитрий 14.11) */
+.brand .brand-mark, .brand .brand-mark .mk-bg, .brand .brand-mark .mk-acc { stroke: none; }
+/* заголовок списка шапки — не ссылка: курсор обычный */
+.zr-has > .zr-nh { cursor: default; }
+/* знак приложения «Выдел» (18.11): плашка тушью, белое поле, доля люмом */
+.brand-mark .mk-bg { fill: var(--zr-ink, #0E1A24); }
+.brand-mark .mk-fld { fill: var(--zr-surface, #FFFFFF); }
+.brand-mark .mk-acc { fill: var(--zr-acc, #D8F53C); }
+.zr-top nav { height: 100%; display: flex; }
+.zr-ni { position: relative; height: 100%; display: flex; }
+.zr-ni > a { display: flex; align-items: center; padding: 0 16px; color: var(--zr-ink2, #44525E); text-decoration: none; font-size: 14px;
+  font-weight: 500; white-space: nowrap; border-top: 2px solid transparent; border-bottom: 2px solid transparent; }
+.zr-ni > a:hover, .zr-has:hover > a, .zr-has:has(:focus-visible) > a { color: var(--zr-ink, #0E1A24); }
+.zr-ni > a[aria-current="page"] { color: var(--zr-ink, #0E1A24); border-bottom-color: var(--zr-brand, #0E1A24); }
+/* Списки шапки (Дмитрий 18.11: «рвано разкрываются выпадающие меню», «меню не сворачивается»; разбор дизайнера 18.11 пп. 1–3):
+   всегда в раскладке, показ — прозрачностью и сдвигом 4 px за 120 мс (DS «Движение»). Наведение открывает через 80 мс — проход
+   мышью над соседним пунктом не мигает списком; фокус с клавиатуры — сразу. visibility убирает невидимый список из фокуса и из-под
+   указателя. Клик мышью по заголовку фокус не берёт (zr-top.js, mousedown) — решение 14.11 «влияет только наведение» в силе. */
+.zr-dd { position: absolute; top: 100%; left: 0; width: 340px; padding: 8px; background: var(--zr-surface, #FFFFFF);
+  border: 1px solid var(--zr-line, #D9DDD6); border-top: 0; border-radius: 0 0 8px 8px; box-shadow: var(--zr-shadow-panel, 0 8px 24px rgba(31,36,33,.12));
+  visibility: hidden; opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity 120ms cubic-bezier(.2,0,0,1), transform 120ms cubic-bezier(.2,0,0,1), visibility 0s linear 120ms; }
+.zr-has:hover .zr-dd, .zr-has:focus-within .zr-dd { visibility: visible; opacity: 1; transform: none; pointer-events: auto;
+  transition-delay: 80ms, 80ms, 80ms; }
+.zr-has:focus-within .zr-dd { transition-delay: 0s, 0s, 0s; }
+/* выбрали пункт или нажали Esc — список закрыт, пока указатель или фокус не уйдут на другой пункт (zr-top.js) */
+.zr-has.zr-shut .zr-dd { visibility: hidden; opacity: 0; pointer-events: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .zr-dd { transform: none; transition: visibility 0s; } }
+.zr-di { display: flex; align-items: center; gap: 12px; padding: 12px 12px; border-radius: 6px; color: var(--zr-ink, #0E1A24); text-decoration: none; }
+.zr-di:hover, .zr-di:focus-visible { background: var(--zr-brand-t, #E7EAEC); }
+/* текущий раздел внутри списка (разбор дизайнера 18.11 п. 4б) */
+.zr-di[aria-current="page"] { background: var(--zr-hover, #ECEEE9); }
+.zr-di[aria-current="page"] .zr-di-tx b { font-weight: 600; }
+.zr-di-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: var(--zr-brand-t, #E7EAEC);
+  color: var(--zr-brand, #0E1A24); }
+.zr-di-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.zr-di-tx { display: flex; flex-direction: column; min-width: 0; }
+.zr-di-tx b { font-size: 14px; font-weight: 500; }
+.zr-di-tx small { font-size: 14px; color: var(--zr-ink2, #44525E); }
+.zr-top .zr-top-in { margin-left: auto; height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--zr-line, #D9DDD6);
+  border-radius: 8px; color: var(--zr-ink, #0E1A24); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.zr-top .zr-top-in:hover { border-color: var(--zr-ink, #0E1A24); }
+.zr-top a:focus-visible { outline: 2px solid var(--zr-focus, #0E1A24); outline-offset: -2px; }
+/* 761–1024 px (планшет, узкое окно): раскладка ПК, но плотнее — на 768 «Войти» уходил за край и страница листалась вбок
+   (содержимое 825 px при окне 768, ручная проверка 11.11.2026). С пунктом «Журнал» (13.11) — снова 774 при 768:
+   пункты и промежутки ещё плотнее, запас ~20 px на 761 */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .zr-top { gap: 12px; padding: 0 20px; }
+  .zr-top .brand .zr-wm small { display: none; }
+  .zr-ni > a { padding: 0 8px; }
+  .zr-top .zr-top-in { padding: 0 16px; }
+}
+@media (max-width: 760px) {
+  /* лендинги на телефоне — одной колонкой (Дмитрий 10.11: «Б для лендингов»); меню прокручивается вбок, списки не раскрываются */
+  .zr-top { height: 56px; gap: 4px; padding: 0 0 0 16px; }
+  .zr-top .brand .zr-wm small { display: none; }
+  .zr-top nav { overflow-x: auto; scrollbar-width: none; }
+  .zr-top nav::-webkit-scrollbar { display: none; }
+  .zr-ni > a { padding: 0 12px; font-size: 14px; }
+  .zr-dd { display: none !important; }
+  .zr-top .zr-top-in { display: none; }
+  /* 14.11: на телефоне вместо этой шапки — .zr-mtop (плашка приложения + меню); сама шапка остаётся в разметке — её ищет lk-top.js */
+  header.zr-top { display: none; }
+}
+
+/* Подвал — «Сервисы» (все конечные пункты шапки) / «Данные» / «Документы»; без блока оплаты (Дмитрий 10.11 08:01: «Блок Оплата
+   картой убрать»); знак 22 px рядом с © (09:20: «Оставить но компактно»). Цвета ссылок заданы явно: старые страницы красят ссылки. */
+.zr-foot { margin-top: 96px; background: var(--zr-surface, #FFFFFF); border-top: 1px solid var(--zr-line, #D9DDD6); padding: 40px 0 28px;
+  font: 400 14px/1.5 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); color: var(--zr-ink, #0E1A24); }
+.zr-foot-in { padding: 0 max(32px, calc((100% - 1160px) / 2)); }
+.zr-foot-cols { display: grid; grid-template-columns: 2.4fr 1fr 1.4fr; gap: 40px; }
+.zr-foot h3 { margin: 0 0 12px; font: 600 14px/1.4 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); color: var(--zr-ink2, #44525E); }
+.zr-foot a { color: var(--zr-ink, #0E1A24); font-weight: 400; text-decoration: none; }
+.zr-foot-cols a { display: block; padding: 4px 0; break-inside: avoid; }
+.zr-foot-cols a:hover { color: var(--zr-brand, #0E1A24); }
+.zr-foot-two { columns: 2; column-gap: 32px; }
+.zr-foot-bot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; padding-top: 16px;
+  border-top: 1px solid var(--zr-line, #D9DDD6); color: var(--zr-ink2, #44525E); font-size: 14px; }
+.zr-foot-l { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.zr-foot .brand.sm .zr-wm b { font-size: 14px; }
+.zr-foot .brand.sm .zr-wm small { display: none; }
+.zr-foot-bot a:not(.brand) { color: var(--zr-ink2, #44525E); text-decoration: underline; text-underline-offset: 3px; }
+/* «Настройки cookie» (consent.js кладёт кнопку в span[data-zr-cookie]) — как ссылка */
+.zr-foot-bot .zr-consent-l { padding: 0; border: 0; background: none; font: inherit; color: var(--zr-ink2, #44525E);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* место кнопки — flex-элемент: кнопка встаёт на одну линию с «Канал в Telegram», без строки-распорки span (тест 14.11 п. 16) */
+.zr-foot-l > [data-zr-cookie]:not([hidden]) { display: flex; align-items: center; }
+.zr-foot-l > a:not(.brand), .zr-foot-bot .zr-consent-l { line-height: 20px; }
+.zr-foot a:focus-visible, .zr-foot-bot .zr-consent-l:focus-visible { outline: 2px solid var(--zr-focus, #0E1A24); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .zr-foot { margin-top: 64px; }
+  .zr-foot-in { padding: 0 16px; }
+  .zr-foot-cols { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* Шапка телефона (≤ 760 px) — макет «Главная — было и стало v2», плашка приложения вариант А (Дмитрий 14.11 ~17:15).
+   Липкая: плашка и строка меню остаются сверху при прокрутке. Разметка — docs_pages._mobile_top, события — zr-top.js. */
+.zr-mtop { display: none; }
+@media (max-width: 760px) {
+  .zr-mtop { display: block; position: sticky; top: 0; z-index: 60; background: var(--zr-surface, #FFFFFF);
+    font-family: var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); color: var(--zr-ink, #0E1A24); }
+  .zr-mtop, .zr-mtop * { box-sizing: border-box; }
+  .zr-appbn { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 4px; background: var(--zr-bg, #F2F3EF);
+    border-bottom: 1px solid var(--zr-line, #D9DDD6); }
+  .zr-appbn[hidden] { display: none; }
+  .zr-appbn-x { flex: none; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0;
+    border: 0; background: none; color: var(--zr-ink2, #44525E); cursor: pointer; }
+  .zr-appbn .brand-mark { width: 44px; height: 44px; border-radius: 10px; }
+  .zr-appbn-t { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .zr-appbn-t b { font: 600 14px/1.2 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); }
+  .zr-appbn-t small { font: 400 14px/1.3 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); color: var(--zr-ink2, #44525E); text-wrap: balance; }
+  .zr-appbn-go { flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 4px;
+    background: var(--zr-brand, #0E1A24); color: #fff; font: 600 14px var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); text-decoration: none; }
+  .zr-appbn-go:hover { filter: brightness(1.1); }
+  .zr-mbar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 56px;
+    padding: 0 4px 0 16px; border-bottom: 1px solid var(--zr-line, #D9DDD6); }
+  .zr-mbar .brand { display: flex; align-items: center; gap: 8px; color: var(--zr-ink, #0E1A24); text-decoration: none; }
+  .zr-mbar .brand .brand-mark { width: 28px; height: 28px; }
+  .zr-mbar .zr-wm b { font: 600 16px/1.1 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); }
+  .zr-mbar .zr-wm small { font-size: 14px; }
+  .zr-mmenu summary { list-style: none; display: flex; width: 48px; height: 48px; align-items: center; justify-content: center;
+    color: var(--zr-ink, #0E1A24); cursor: pointer; }
+  .zr-mmenu summary::-webkit-details-marker { display: none; }
+  .zr-mnav { position: absolute; left: 0; right: 0; top: 100%; display: flex; flex-direction: column; padding: 8px 16px 16px;
+    background: var(--zr-surface, #FFFFFF); border-bottom: 1px solid var(--zr-line, #D9DDD6); box-shadow: 0 12px 24px rgba(31,36,33,.08);
+    max-height: calc(100dvh - 120px); overflow-y: auto; }
+  .zr-mnav a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px;
+    border-bottom: 1px solid var(--zr-line, #D9DDD6); color: var(--zr-ink, #0E1A24); text-decoration: none;
+    font: 500 16px/1.25 var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); }
+  .zr-mnav a[aria-current="page"] { color: var(--zr-brand, #0E1A24); }
+  .zr-mnav a small { font: 400 14px var(--zr-ui, "Sofia Sans", "Sofia Fallback", system-ui, sans-serif); color: var(--zr-ink2, #44525E); }
+  .zr-mnav .zr-mlk { margin-top: 8px; padding: 0 12px; border-bottom: 0; border-radius: 4px; background: var(--zr-bg, #F2F3EF); }
+  .zr-mtop a:focus-visible, .zr-mtop button:focus-visible, .zr-mmenu summary:focus-visible { outline: 2px solid var(--zr-focus, #0E1A24); outline-offset: -2px; }
+}
+/* Аккордеон «вопрос — ответ» — один компонент на всех страницах (тест 14.11 п. 7): тарифы, SEO-лендинги, журнал, статистика.
+   Вид — как у тарифов (DS details: рамка, подложка, шеврон справа). Разметка: details.zr-acc > summary > span + svg.chev; ответ — следующим узлом. */
+.zr-acc { border: 1px solid var(--zr-line, #D9DDD6); border-radius: var(--zr-r-card, 6px); background: var(--zr-surface, #FFFFFF); }
+.zr-acc + .zr-acc { margin-top: var(--zr-s2, 8px); }
+.zr-acc > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--zr-s3, 12px); min-height: 48px;
+  padding: 6px var(--zr-s4, 16px); font-weight: 600; cursor: pointer; list-style: none; border-radius: inherit; }
+.zr-acc > summary::-webkit-details-marker { display: none; }
+.zr-acc > summary:hover { background: var(--zr-hover, #ECEEE9); }
+.zr-acc > summary:focus-visible { outline: 2px solid var(--zr-focus, #0E1A24); outline-offset: 2px; }
+.zr-acc .chev { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.zr-acc[open] .chev { transform: rotate(180deg); }
+.zr-acc > summary + * { margin: 0; padding: var(--zr-s3, 12px) var(--zr-s4, 16px) var(--zr-s4, 16px); border-top: 1px solid var(--zr-line, #D9DDD6); }

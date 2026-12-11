@@ -1,0 +1,145 @@
+/* Земобзор — основной файл оформления сайта: гамма, статусы и шрифты приложения (CLAUDE.md, «Веб и приложение — один вид», решение
+   17.11.2026: «общий набор статусов; на сайте — логотип и цветовая схема приложения; шрифты сайта — из приложения: Sofia Sans, узкий —
+   только цифры от 16 px, мелкий текст не меньше 14 px, моноширинный — только КН»). Работы — разбор Управляемости a0b5
+   (localweb/logs/web_as_app_1117.md, «Работы» п. 2, 6, 7, 14); было — «Синтез 2», изумруд и золото, Golos Text (до 18.11.2026).
+   Палитра: тушь #0E1A24 (текст, плашки, главные кнопки), люм #D8F53C (только заливка с текстом тушью — не цвет текста и не тонкая
+   линия), бумага #FFFFFF, фон #F2F3EF. Статусы — набор приложения (Theme.swift, Palette): нельзя / с риском / можно + подложки.
+   Шрифты: --zr-ui — Sofia Sans (текст), --zr-num — Sofia Sans с табличными цифрами (цифры любого размера), --zr-num-c — Sofia Sans
+   Condensed (только крупные цифры от 16 px: цена, счётчик), --zr-mono — JetBrains Mono (только кадастровый номер и коды).
+   Знак — «Выдел» приложения (docs_pages._mark, zr-top.css), цвета — тушь, белый, люм.
+   Подключение: <link rel="stylesheet" href="https://zemobzor.ru/static/fonts/tl-fonts.css?v=1"> (свой сервер, не Google Fonts)
+               <link rel="stylesheet" href="https://zemobzor.ru/static/proto/design/zr-tokens.css?v=t17">  и класс .zr на корневом элементе страницы.
+   Хозяин — «Витрина: сайт и карта». zr-tokens-tl.css — прежний кандидат для макетов, значения те же. */
+.zr {
+  /* цвет */
+  --zr-ink: #0E1A24;         /* тушь: текст, обводка выбора (было #1f2421) */
+  --zr-ink2: #44525E;        /* второстепенный текст (8,0:1 на белом) (было #4f5b52) */
+  --zr-line: #D9DDD6;        /* рамки, разделители (было #d9dccb) */
+  --zr-well: #F8F9F6;        /* фон под карточками (панель списка), поле поиска (было #f9f9f3) */
+  --zr-band: #A9B4BC;        /* полоса «рынок» на фирменной полоске (было #a7b39b) */
+  --zr-co: #1E6585;          /* сине-зелёный: только слово вердикта «дешевле рынка / выгодно» (6,5:1 на белом) (было #2d6a8f) */
+  --zr-co-t: #E3EEF3;        /* светлый co — фон выделенного (было #e2edf4) */
+  --zr-focus: #0E1A24;       /* рамка фокуса — тушь, 2 px через :focus-visible (было #1f2421) */
+  --zr-link: #0E1A24;        /* ссылки и кнопки-ссылки — тушь с подчёркиванием (было #1f2421) */
+  --zr-line-ctl: #7A858D;    /* рамка органов управления (3,8:1 на белом — не ниже 3:1) (было #7f867c) */
+  --zr-hover: #ECEEE9;       /* подсветка строки/пункта под указателем (было #eef0e6) */
+  --zr-risk: #B42318;        /* «Нельзя»: запрет, ошибка, «дороже» — Palette.stop (было #9b3a24) */
+  --zr-warn: #8F5A00;        /* «С риском»: ограничение с условием, «не проверено» — Palette.warn (было #8a5a10) */
+  --zr-ok: #1F6F43;          /* «Можно» — Palette.ok (было #3b7427) */
+  --zr-risk-t: #FBE9E6; --zr-warn-t: #F8EFD9; --zr-ok-t: #E3F1E8;   /* подложки статусов — только фон */
+  --zr-bank-t: #F5ECE3;      /* подложка банкротных торгов (приложение с 17.11; разбор a0b5 п. 10) */
+  --zr-scrim: rgba(14, 26, 36, 0.55);  /* затемнение под белой подписью на снимке (кнопка «Спутник»); тушь 55 % (18.11, b259) */
+  --zr-brand: #0E1A24;       /* тушь вместо изумруда: плашка тарифа, «что даёт тариф», метки данных на карте (было #206b49) */
+  --zr-brand-t: #E7EAEC;     /* подложка туши (было #e8efeb) */
+  --zr-acc: #D8F53C;         /* люм: главная кнопка, чип и значок «Находка» — только заливка, текст на ней тушью (было #d9be3b) */
+  --zr-acc-t: #EEF8C4;       /* светлый люм — подложка (было #f7efc4) */
+  --zr-acc-ink: #0E1A24;     /* текст на люме — тушь (14,3:1) (было #2b2508) */
+  --zr-bg: #F2F3EF;          /* фон страницы (было #f3f4ec) */
+  --zr-surface: #FFFFFF;     /* фон панелей, меню, превью (было #ffffff) */
+  /* заливка карты — 7 ступеней (DS v2.4 «Шкалы карты»; Дмитрий 12.11 ~03:50: «4а … - А», «4б … - А», «переводим всё на Geyser
+     7 ступеней сейчас? Да», «Число сделок красим той же шкалой, что цену - Да»): seq — песок → коралл → красный (цена, сделки);
+     div — Geyser, середина «±10 %» (рост цены, спрос). Тёмной темы на сайте нет — тёмные hex добавятся вместе с ней.
+     С 18.11 — шкалы П2 и Д4 (Дмитрий 18.11 ~03:20: «П2 и П4 - согласовано. Внеси в дизайн систему и отдай витрине в работу»;
+     эталон — «Управляемость проекта/2026-11-17 Веб в виде приложения/5 Тёплые шкалы — новое»): seq — песок → кирпич без фиолетового;
+     div — тёплая половина = ступени П2, холодная — напротив по кругу цветов, середина = seq-1; у полосы на белом — линия по краю
+     (три светлые ступени < 3:1) */
+  --zr-seq-1: #FBECD9; --zr-seq-2: #FAC898; --zr-seq-3: #F6A76F; --zr-seq-4: #EA8252; --zr-seq-5: #DA654F; --zr-seq-6: #A5625E; --zr-seq-7: #B04444;
+  --zr-div-1: #02747D; --zr-div-2: #5D919B; --zr-div-3: #A9BCC6; --zr-div-4: #FBECD9; --zr-div-5: #F6A76F; --zr-div-6: #DA654F; --zr-div-7: #B04444;
+  /* только приложение (макеты телефона, mockup_kit --kind phone; b259, Дмитрий 17.11 ~10:50: «по мобилке базу макетов тоже (шрифты
+     используют не те…»): значения — ровно Palette в zemobzor-app/ios/Core/Design/Theme.swift, сверяет test_mockup_kit_phone.py.
+     Состояния приложения (stop/warn/ok) отличаются от сайтовых risk/warn/ok — расхождение замерено 17.11, сайт не трогаем */
+  --zr-ink3: #5F6C76; --zr-halo: #F4F5F0; --zr-gov: #1D5FA8; --zr-bank: #8A5320;
+  --zr-ph-stop: #B42318; --zr-ph-warn: #8F5A00; --zr-ph-ok: #1F6F43;
+  /* второй текст на тёмной панели (чёрная панель карты, макет 25) и подложки статусов — Palette.onInk2 и *Tint (Управляемость c72b,
+     п. 1 и 5): подложки — только фон, текст на них — цвет своего статуса или тушь */
+  --zr-ph-on-ink2: #A7B4BE;
+  --zr-ph-stop-t: #FBE9E6; --zr-ph-warn-t: #F8EFD9; --zr-ph-ok-t: #E3F1E8; --zr-gov-t: #E4EEF8;
+  /* шрифты приложения: Sofia Sans — текст, Sofia Sans Condensed — цифры и цены (табличные), JetBrains Mono — номера (fonts/tl-fonts.css) */
+  /* «Sofia Fallback» — Arial с метриками Sofia (fonts/tl-fonts.css): пока шрифт грузится, строки той же ширины и высоты */
+  /* узкий — только крупные цифры от 16 px (решение 17.11): на 13–14 px слипается; мелкие цифры — Sofia Sans с табличными цифрами */
+  --zr-num: "Sofia Sans", "Sofia Fallback", system-ui, sans-serif;
+  --zr-num-c: "Sofia Sans Condensed", "Sofia Condensed Fallback", "Sofia Fallback", system-ui, sans-serif;
+  --zr-ui: "Sofia Sans", "Sofia Fallback", system-ui, sans-serif;
+  /* номера (кадастровый номер, номер лота) — моноширинный, как в приложении; новая переменная, в разметке сайта класса для номеров пока нет */
+  --zr-mono: "JetBrains Mono", ui-monospace, "Consolas", monospace;
+  /* шкала размеров — резиновая (DS v3.7, Дмитрий 14.11 ~17:15: «шрифты для меньших разрешений и элементы тоже наверное надо
+     уменьшать и адаптировать в процентах а не в жестких пикселях»; «заголовки и тексты … слишком крупные»). clamp(низ, рост от
+     ширины окна, верх): верх — прежний размер ПК (достигается к ~1360–1440 px), на 1024 — заметно меньше, на телефоне — низ.
+     Низ текста — не мельче 12 px (правило DS); кнопки и поля не мельче 40 px — под палец. Прежний скачок на 760 px снят. */
+  --zr-n1: 14px; --zr-n2: clamp(16px, 14px + .3vw, 18px); --zr-n3: clamp(22px, 16px + .85vw, 28px); --zr-n4: clamp(28px, 20px + 1.2vw, 36px);
+  --zr-t1: 14px; --zr-t2: 14px; --zr-t3: clamp(15px, 14px + .15vw, 16px);
+  /* заголовки: h1 страницы, h2 раздела, h3 блока; --zr-big — крупные цифры-счётчики (главная) */
+  --zr-h1: clamp(28px, 16px + 2vw, 44px); --zr-h2: clamp(22px, 14px + 1.1vw, 28px); --zr-h3: clamp(16px, 13px + .5vw, 20px);
+  /* h1 первого экрана главной — 48 по макету «Главная — стало» (тест 14.11 п. 21: токен и макет совпадают); остальные страницы — --zr-h1 */
+  --zr-h1-hero: clamp(30px, 14px + 2.4vw, 48px);
+  /* шкала отступов DS v3.6: шаг 4; страница — поля 16 (телефон) / 32 (ПК) */
+  --zr-s1: 4px; --zr-s2: 8px; --zr-s3: 12px; --zr-s4: 16px; --zr-s5: 24px; --zr-s6: 32px; --zr-s7: 48px;
+  --zr-big: clamp(28px, 18px + 1.6vw, 40px);
+  /* отступы и элементы: поля страницы, промежуток между разделами, высота поля поиска */
+  --zr-pad: clamp(16px, 4px + 2vw, 32px); --zr-sec: clamp(48px, 32px + 3.4vw, 80px); --zr-field: clamp(48px, 44px + .6vw, 56px);
+  /* скругления — строго по уровню: панель 8, карточка 6, органы управления 4 */
+  --zr-r-panel: 8px; --zr-r-card: 6px; --zr-r-ctl: 4px;
+  --zr-shadow-panel: 0 1px 2px rgba(14,26,36,.12), 0 8px 24px rgba(14,26,36,.10);  /* только у панелей поверх карты */
+  font-family: var(--zr-ui); color: var(--zr-ink); font-variant-numeric: tabular-nums;
+}
+.zr .zr-n { font-family: var(--zr-num); font-weight: 500; letter-spacing: -.01em; }
+
+/* уровень 1 — панель: сплошная белая, без стекла */
+.zr .zr-panel { background: #fff; border: 1px solid var(--zr-line); border-radius: var(--zr-r-panel); }
+/* уровень 2 — карточка: белая на сером --zr-well, рамка без тени */
+.zr .zr-card { background: #fff; border: 1px solid var(--zr-line); border-radius: var(--zr-r-card); padding: 12px 16px; }  /* сетка 4 px: 12/16 (DS v2.7, Дмитрий 13.11) */
+/* уровень 3 — органы управления: рамка без подложки */
+.zr .zr-chip { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border: 1px solid var(--zr-line);
+  border-radius: var(--zr-r-ctl); font-size: 14px; color: var(--zr-ink); background: transparent; white-space: nowrap; }
+.zr .zr-chip.on { border: 1.5px solid var(--zr-ink); font-weight: 600; }
+.zr .zr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px;
+  border-radius: var(--zr-r-ctl); font: 600 14px var(--zr-ui); border: 1px solid var(--zr-ink); background: #fff; color: var(--zr-ink); cursor: pointer; }
+/* главная кнопка — тушью, как в приложении; люм — только находка и активное состояние (решение 17.11, разбор a0b5 п. 4) */
+.zr .zr-btn.primary { background: var(--zr-ink); border-color: var(--zr-ink); color: #fff; }
+
+/* знак выбора — кадастровая граница: тонкая линия + межевые точки в углах (добавить 4 <i class="zr-vx v1..v4">) */
+.zr .zr-sel { position: relative; outline: 1.5px solid var(--zr-ink); outline-offset: -1px; }
+.zr .zr-vx { position: absolute; width: 7px; height: 7px; background: #fff; border: 1.5px solid var(--zr-ink); border-radius: 50%; z-index: 2; }
+.zr .zr-vx.v1 { left: -4px; top: -4px; } .zr .zr-vx.v2 { right: -4px; top: -4px; }
+.zr .zr-vx.v3 { right: -4px; bottom: -4px; } .zr .zr-vx.v4 { left: -4px; bottom: -4px; }
+
+/* фирменная полоска «значение против диапазона»: .tr — ось, .bd — диапазон (половина рынка), .md — медиана, .me — точка, .ml — подпись
+   у точки. Для объявления — «этот участок против рынка»; на других страницах — любое «наше значение против типичного» */
+.zr .zr-st { position: relative; height: 30px; }
+.zr .zr-st .tr { position: absolute; left: 0; right: 0; top: 20px; height: 2px; background: var(--zr-line); }
+.zr .zr-st .bd { position: absolute; top: 17px; height: 8px; border-radius: 2px; background: var(--zr-band); }
+.zr .zr-st .md { position: absolute; top: 14px; width: 2px; height: 14px; margin-left: -1px; background: var(--zr-ink2); }
+.zr .zr-st .me { position: absolute; top: 16px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--zr-ink); box-shadow: 0 0 0 2px #fff; }
+.zr .zr-st .me.co { background: var(--zr-co); }
+.zr .zr-st .ml { position: absolute; top: -1px; transform: translateX(-50%); font: 500 14px/20px var(--zr-num); white-space: nowrap; }
+.zr .zr-st .ml.co { color: var(--zr-co); }
+
+/* таблица: без вертикальных линий, цифры вправо, тонкие разделители строк */
+.zr .zr-table { width: 100%; border-collapse: collapse; font-size: var(--zr-t2); }
+.zr .zr-table th { text-align: left; font-weight: 600; color: var(--zr-ink2); font-size: var(--zr-t1); padding: 8px 12px; border-bottom: 1px solid var(--zr-ink); }
+.zr .zr-table td { padding: 8px 12px; border-bottom: 1px solid var(--zr-line); }
+.zr .zr-table td.num, .zr .zr-table th.num { text-align: right; font-family: var(--zr-num); font-weight: 500; }
+
+/* закрыто тарифом: замок + понятная фраза, не прятать полностью (видно, ЧТО закрыто и сколько) */
+.zr .zr-lock { display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 8px; border-radius: var(--zr-r-ctl);
+  border: 1px solid var(--zr-line); color: var(--zr-ink); background: var(--zr-well); font-size: 14px; font-weight: 600; }
+.zr .zr-lock svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+/* размытые цифры под тизером. ВАЖНО: размытие — только вид. Под .zr-locked класть ЗАГЛУШКИ («0 000 000»), не настоящие
+   значения — иначе их видно в коде страницы. Закрытые данные сервер не отдаёт вовсе (замечание «Госучастков» 07.10.2026) */
+.zr .zr-locked { position: relative; filter: blur(3px); user-select: none; pointer-events: none; }
+
+/* тренд: линия цвета текста, последняя точка и подпись значения — крупно; co — только если тренд «в пользу покупателя» */
+.zr .zr-trend { display: flex; align-items: flex-end; gap: 12px; }
+.zr .zr-trend svg { width: 120px; height: 36px; fill: none; stroke: var(--zr-ink); stroke-width: 1.6; }
+.zr .zr-trend .v { font: 500 var(--zr-n2)/1 var(--zr-num-c); }
+.zr .zr-trend .d { font: 500 var(--zr-n1)/1 var(--zr-num); color: var(--zr-ink2); }
+
+/* шаги процесса (нумерация уместна — это последовательность): номер в квадрате, линия между шагами */
+.zr .zr-steps { display: grid; gap: 0; counter-reset: zr-step; }
+.zr .zr-step { position: relative; display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 0 0 20px; }
+.zr .zr-step::before { counter-increment: zr-step; content: counter(zr-step); width: 28px; height: 28px; display: grid; place-items: center;
+  border: 1.5px solid var(--zr-ink); border-radius: var(--zr-r-ctl); font: 500 14px var(--zr-num); background: #fff; z-index: 1; }
+.zr .zr-step::after { content: ""; position: absolute; left: 14px; top: 28px; bottom: 0; width: 1.5px; background: var(--zr-line); }
+.zr .zr-step:last-child::after { display: none; }
+
+/* прежний скачок «≤760: n3 24, n4 30» снят 14.11 — шкала выше резиновая */
