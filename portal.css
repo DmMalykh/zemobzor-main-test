@@ -151,3 +151,14 @@
 .atlas #periods dd{padding-bottom:10px;font-weight:600}
 .atlas #roads .guide{margin-top:16px;padding-top:20px}
 .atlas #roads p{margin-bottom:12px}
+.atlas :is(#planning,#roads){scroll-margin-top:88px}
+.atlas #planning .questions{min-width:0}
+.atlas #planning .questions a{display:inline-block;padding-block:6px}
+.atlas #planning .questions summary{align-items:baseline;margin-block:8px}
+.atlas #planning .questions summary:focus-visible{outline-offset:1px}
+.atlas #planning .questions .caseactions{margin:0 0 16px}
+.atlas #planning .questions summary:after{flex:none}
+.atlas #roads .guide{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:24px}
+.atlas #roads h3{margin:0;text-wrap:balance}
+.atlas #roads .caseactions{margin-top:0}
+@media(max-width:720px){.atlas :is(#planning,#roads) .guide>div+div,.atlas #planning .questions{margin-top:24px}}

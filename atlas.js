@@ -12,7 +12,7 @@
   if (/^[1-9]\d{0,11}$/.test(params.get('budget'))) budget.value = params.get('budget');
   if (order && params.get('sort') === 'price') order.selectedIndex = 1;
   const countText = document.querySelector('#count');
-  const siblings = [...document.querySelectorAll('main a[href^="atlas"]:not(.entry)')];
+  const siblings = [...document.querySelectorAll('main a[href^="atlas"]:not(.entry), main a[href^="./atlas-"]')];
   for (const a of siblings) a.dataset.base = a.getAttribute('href');
   function row(item, url, max, caption) {
     const a = template.cloneNode(true);
@@ -40,7 +40,10 @@
     if (valid && limit) query.set('budget',limit);
     if (order?.selectedIndex) query.set('sort','price');
     history.replaceState(null, '', '?' + query + location.hash);
-    for (const a of siblings) a.href = a.dataset.base + '?' + query;
+    for (const a of siblings) {
+      const [path, anchor] = a.dataset.base.split('#');
+      a.href = path + '?' + query + (anchor ? '#' + anchor : '');
+    }
     const areas = atlasSlices[size.value];
     const matches = x => !limit || x.price <= limit;
     list.replaceChildren();
