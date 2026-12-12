@@ -33,17 +33,46 @@
     return a;
   }
   let expanded = false;
+  const district = document.querySelector('#findDistrict');
+  if (district) {
+    const districts = new Map();
+    for (const slice of Object.values(atlasSlices)) {
+      for (const y of slice[region].rows) districts.set(y.code,y.name);
+    }
+    for (const [code,name] of [...districts].sort((a,b) => a[1].localeCompare(b[1],'ru'))) {
+      district.add(new Option(name,code,false,code === params.get('district')));
+    }
+    district.onchange = draw;
+    for (const button of document.querySelectorAll('[data-copy]')) {
+      button.onclick = async () => {
+        const url = document.getElementById(button.dataset.copy).href;
+        const status = document.querySelector('#copyStatus');
+        const manual = document.querySelector('#manualLink');
+        manual.hidden = true;
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Ссылка скопирована.';
+        } catch {
+          manual.value = url;
+          manual.hidden = false;
+          manual.select();
+          status.textContent = 'Скопируйте выделенную ссылку.';
+        }
+      };
+    }
+  }
   function draw() {
     const valid = budget.validity.valid && (!budget.value || budget.valueAsNumber < 1e12);
     const limit = budget.valueAsNumber;
     const query = new URLSearchParams({area:size.value});
     if (valid && limit) query.set('budget',limit);
     if (order?.selectedIndex) query.set('sort','price');
-    history.replaceState(null, '', '?' + query + location.hash);
     for (const a of siblings) {
       const [path, anchor] = a.dataset.base.split('#');
       a.href = path + '?' + query + (anchor ? '#' + anchor : '');
     }
+    if (district?.value) query.set('district',district.value);
+    history.replaceState(null, '', '?' + query + location.hash);
     const areas = atlasSlices[size.value];
     const matches = x => !limit || x.price <= limit;
     list.replaceChildren();
@@ -72,6 +101,15 @@
       a.style.display = valid ? '' : 'none';
     }
     const rows = x.rows;
+    const ads = map + '&platform=listings' + (district.value ? '&rayon='+district.value : '');
+    document.querySelector('#allMap').href = ads;
+    document.querySelector('#findMap').href = ads + '&lcheap=1';
+    document.querySelector('#findScope').textContent = valid
+      ? `ИЖС от ${lo} до ${hi} соток, не включая ${hi}` + (limit ? ` · до ${format(limit)} ₽` : ' · любая цена')
+      : 'Исправьте бюджет в начале страницы.';
+    document.querySelector('#manualLink').hidden = true;
+    document.querySelector('#copyStatus').textContent = '';
+    for (const el of document.querySelectorAll('#findings .caseactions')) el.hidden = !valid;
     const leader = rows.reduce((a,b) => a.deals >= b.deals ? a : b);
     document.querySelector('#lead').textContent = `Среди районов с 15 и более известными ценами за год лидирует ${leader.name}. Всего сделок: ${format(leader.deals)}, из них с ценой: ${format(leader.priced)}.`;
     document.querySelector('#scope').textContent = `от ${lo} до ${hi} соток, не включая ${hi}`;
