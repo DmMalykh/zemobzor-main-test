@@ -125,7 +125,12 @@
     });
     document.querySelector('#reliability').textContent = (x.houseWarning ? 'В части записей цена могла включать дом. ' : '') +
       'Число зарегистрированных сделок зависит и от полноты данных. По нему нельзя судить, как быстро продастся конкретный участок.';
-    document.querySelector('.serviceIntro a[href^="obzor-rayona"]').href = `obzor-rayona.html?places=${region},${leader.code}&kind=1`;
+    const median = document.querySelector('#districtMedian');
+    const chosen = rows.find(y => y.code === district.value);
+    median.hidden = !district.value || !valid;
+    median.textContent = chosen
+      ? `Медиана за участок в районе — ${format(chosen.price)} ₽, в области — ${format(x.price)} ₽. В районе известны цены ${format(chosen.priced)} из ${format(chosen.deals)} сделок.`
+      : 'Для этой площади в районе недостаточно известных цен. Посмотреть объявления можно на карте.';
     const filtered = valid ? rows.filter(matches) : [];
     if (order.selectedIndex) filtered.sort((a,b) => a.price - b.price);
     const max = Math.max(...rows.map(y => y.price));
