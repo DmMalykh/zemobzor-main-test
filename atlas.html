@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Земельный атлас — Земобзор</title>
+<!-- mockup_kit: шапка/подвал — docs_pages.site_top/site_foot, стили — файлы сайта; не править вручную -->
+<link rel="stylesheet" href="g2-0.css">
+<link rel="stylesheet" href="g2-1.css">
+<link rel="stylesheet" href="g2-2.css">
+<link rel="stylesheet" href="g2-3.css">
+<style>
+body.zr.home{background:var(--zr-surface)}
+.home .zr-foot{margin-top:0}
+.journey .caseactions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.journey .save{font-weight:600;text-decoration:underline;text-underline-offset:4px;padding-block:6px}
+.journey .casebox{padding:0}
+.journey{--rule:1px solid var(--zr-line);color:var(--zr-ink);padding-bottom:48px}
+.journey :is(h1,h2,h3,p,dl,dd){margin:0}
+.journey :is(h1,h2,h3){text-wrap:balance;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.journey p{text-wrap:pretty;line-height:1.45;color:var(--zr-ink2);hyphens:auto;hanging-punctuation:first last}
+.journey a{color:inherit;text-decoration:none}
+.journey :focus-visible{outline:3px solid var(--zr-focus);outline-offset:3px}
+.intro{text-align:center;padding:clamp(36px,4vw,60px) 0 32px}
+.intro h1{font-size:clamp(36px,4.2vw,60px)}
+.intro p{font-size:20px;margin:14px auto 24px;text-wrap:balance}
+.lookup{max-width:660px;border:1px solid var(--zr-line-ctl);border-radius:8px;display:flex;margin:auto;align-items:center;padding:5px 5px 5px 16px;gap:12px}
+.lookup:focus-within{box-shadow:0 0 0 1px var(--zr-focus)}
+.lookup input{flex:1;min-width:0;background:none;color:inherit;border:0;outline:0!important;font:400 18px var(--zr-ui);padding:0}
+.lookup input::placeholder{color:var(--zr-ink2)}
+.journey .action{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--zr-ink);color:var(--zr-surface);border:0;border-radius:4px;min-height:44px;padding:0 20px;font:600 16px var(--zr-ui);cursor:pointer}
+.journey .action:hover{background:var(--zr-ink2)}
+.paths,.totals{display:grid;grid-template-columns:repeat(4,1fr)}
+.paths{border:var(--rule);border-radius:8px}
+.paths a{padding:20px;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:6px}
+.paths a+a,.totals a+a{border-left:var(--rule)}
+.paths svg{height:32px;width:32px;margin-bottom:8px}
+.paths strong{font-size:21px;font-weight:600;letter-spacing:-.02em;grid-column:span 2}
+.paths small{grid-column:span 2;font-size:16px;line-height:1.25;color:var(--zr-ink2)}
+.paths i,.directory i{font:400 24px var(--zr-ui);transition:transform .18s}
+.paths a:hover,.totals a:hover,.directory a:hover{background:var(--zr-well)}
+.journey a:hover i{transform:translateX(3px)}
+.casebox{display:grid;grid-template-columns:1.45fr 1fr;border:var(--rule);border-radius:8px;margin-top:24px;overflow:hidden}
+.scene{position:relative;isolation:isolate;display:block;min-height:340px}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.scene span,.scene b{position:absolute;padding:8px 12px;border-radius:4px;font-size:16px;background:var(--zr-surface);font-weight:600}
+.scene span{bottom:16px;left:16px}
+.scene b{top:48%;left:55%;transform:translate(-50%,-100%);background:var(--zr-ink);color:var(--zr-surface);font-size:20px}
+.scene b:after{content:"";position:absolute;left:calc(50% - 9px);bottom:-22px;width:14px;height:14px;background:var(--zr-acc);border:3px solid var(--zr-ink);border-radius:50%}
+.scene:hover span,.journey mark{background:var(--zr-acc);color:var(--zr-ink)}
+.readout{padding:clamp(24px,2.4vw,36px);font-size:16px}
+.readout h2{font-size:32px;margin:6px 0 16px}
+.readout dl div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;border-top:var(--rule)}
+.readout dt{color:var(--zr-ink2)}
+.readout dd{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout p{margin:12px 0 20px;font-size:17px}
+.journey mark{padding:1px 5px;font-weight:600;white-space:nowrap}
+.journey .asidecopy{color:var(--zr-ink2);font-size:14px}
+.totals{margin:32px 0 20px}
+.totals a{padding:4px 20px;display:grid;gap:4px;font-size:16px}
+.totals b{font:600 36px/1 var(--zr-num-c);font-variant-numeric:tabular-nums}
+.guide{display:grid;grid-template-columns:1fr 1.65fr;gap:40px;padding:48px 0;border-top:var(--rule);margin-top:32px}
+.guide h2,.keep h2{font-size:clamp(30px,3vw,40px)}
+.guide p,.keep p{margin-top:12px;font-size:17px;max-width:48ch}
+.directory a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:18px 0;border-bottom:var(--rule)}
+.directory a:first-child{padding-top:0}
+.directory i{grid-column:2;grid-row:1/3}
+.directory h3{font-size:22px}
+.directory p{margin-top:6px;max-width:60ch}
+.keep{background:var(--zr-well);padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:8px}
+.keep p{max-width:56ch}
+.journey .backlink{display:inline-block;margin-top:32px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1020px){
+.paths a{padding:16px 12px}.paths strong{font-size:18px}.paths small{font-size:14px}
+.casebox{grid-template-columns:1fr 1fr}.readout{padding:20px}.readout h2{font-size:26px}
+.totals a{padding:4px 12px}.totals b{font-size:30px}.keep{display:block}.keep .action{margin-top:20px}}
+@media(max-width:760px){
+.intro{padding:32px 0 20px}.intro h1{font-size:clamp(32px,8.6vw,40px)}.intro p{font-size:17px;margin:12px auto 20px}
+.lookup{padding:4px 4px 4px 10px;gap:6px}.lookup svg{display:none}.lookup input{font-size:16px}.lookup .action{padding:0 12px}
+.paths,.totals{grid-template-columns:1fr 1fr}.paths a:nth-child(odd),.totals a:nth-child(odd){border-left:0}
+.paths a:nth-child(n+3){border-top:var(--rule)}.paths a{padding:14px 10px;align-content:start}
+.paths svg{width:26px;height:26px;margin:0}.paths strong{font-size:clamp(16px,4.3vw,19px);line-height:1.15}
+.casebox,.guide{display:block}.casebox{margin-top:16px}.scene{min-height:200px}.scene b{font-size:16px}.scene span{bottom:12px;left:12px;font-size:14px}
+.readout{padding:20px 16px}.readout dd{font-size:18px}.readout dt{font-size:15px}.readout .action{width:100%}
+.totals{row-gap:20px}.totals a{font-size:15px}.guide{padding:32px 0}.directory{margin-top:28px}.keep{padding:24px 16px}
+}
+@media(prefers-reduced-motion:reduce){.journey a:hover i{transform:none;transition:none}}
+
+.atlas{font-variant-numeric:tabular-nums}
+.atlas .caseactions{margin-top:20px}
+.atlas .choiceLine{display:flex;align-items:end;flex-wrap:wrap;gap:16px;margin-block:24px}
+.atlas label{width:min(100%,240px)}
+.atlas .entry{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:var(--rule);position:relative}
+.atlas .entry span{text-align:right}
+.atlas .entry strong{font-weight:600}
+.atlas .entry small{font-size:15px;color:var(--zr-ink2);display:block}
+.atlas a.entry:hover,.atlas .entry:focus-visible{background:var(--zr-paper);text-decoration:underline}
+.atlas .track{display:block;width:100%;margin-top:8px;height:4px;background:var(--zr-line)}
+.atlas .track i{display:block;background:var(--zr-ink);height:100%}
+.atlas .guide{margin-top:24px}
+.atlas summary{cursor:pointer;padding:16px 0;font-weight:600}
+.atlas h2{font-size:clamp(28px,3vw,40px)}
+.atlas .caption{margin-block:12px}
+@media(max-width:720px){.atlas .entry{grid-template-columns:repeat(3,1fr);gap:10px;font-size:16px}.atlas .entry strong{grid-column:1/-1}.atlas .entry span:first-of-type{text-align:left}.atlas .entry small{font-size:14px}.atlas .entry span:nth-of-type(2){text-align:center}.atlas .guide>div+div{margin-top:20px}}
+</style>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Земельный атлас. Цены ИЖС по сделкам, выбор района, находки и документы.">
+
+<link rel="stylesheet" href="portal.css"><script src="lookup.js" defer></script><link rel="icon" href="mark.svg"></head>
+<body class="zr home">
+<div class="zr-mtop"><div class="zr-mbar"><a class="brand" href="d.html" aria-label="Земобзор, на главную"><svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.2" class="mk-bg"/><path class="mk-fld" d="M5.26 9.37Q5.19 8.47 6.08 8.34L16.27 6.74Q17.16 6.61 17.16 7.51L17.17 14.44Q17.17 15.34 18.06 15.22L25.51 14.27Q26.40 14.15 26.35 15.05L25.80 24.64Q25.75 25.54 24.86 25.62L7.57 27.16Q6.67 27.24 6.60 26.34z"/><path class="mk-acc" d="M18.65 7.27Q18.66 6.37 19.55 6.23L26.03 5.22Q26.92 5.08 26.87 5.98L26.54 11.75Q26.49 12.65 25.59 12.77L19.49 13.58Q18.60 13.70 18.61 12.80z"/></svg><span class="zr-wm"><b>Земобзор</b></span></a><details class="zr-mmenu"><summary aria-label="Меню"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="zr-mnav" aria-label="Разделы"><a href="https://zemobzor.ru/map" data-zr-menu="Меню телефона" data-zr-item="Карта">Карта</a><a href="proverka-uchastka.html" data-zr-menu="Меню телефона" data-zr-item="Проверить участок">Проверить участок</a><a href="https://zemobzor.ru/proverka-prodavca" data-zr-menu="Меню телефона" data-zr-item="Проверить продавца">Проверить продавца</a><a href="https://zemobzor.ru/statistika/torgi" data-zr-menu="Меню телефона" data-zr-item="Торги государства">Торги государства</a><a href="https://zemobzor.ru/deals" data-zr-menu="Меню телефона" data-zr-item="Сделки Росреестра">Сделки Росреестра</a><a href="https://zemobzor.ru/zempass" data-zr-menu="Меню телефона" data-zr-item="Земпаспорт">Земпаспорт</a><a href="https://zemobzor.ru/zhurnal/" data-zr-menu="Меню телефона" data-zr-item="Журнал">Журнал</a><a class="zr-mlk" href="https://zemobzor.ru/login" data-zr-menu="Меню телефона" data-zr-item="Войти">Войти</a></nav></details></div></div><header class="zr-top"><a class="brand" href="d.html" aria-label="Земобзор, на главную"><svg class="brand-mark" width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.2" class="mk-bg"/><path class="mk-fld" d="M5.26 9.37Q5.19 8.47 6.08 8.34L16.27 6.74Q17.16 6.61 17.16 7.51L17.17 14.44Q17.17 15.34 18.06 15.22L25.51 14.27Q26.40 14.15 26.35 15.05L25.80 24.64Q25.75 25.54 24.86 25.62L7.57 27.16Q6.67 27.24 6.60 26.34z"/><path class="mk-acc" d="M18.65 7.27Q18.66 6.37 19.55 6.23L26.03 5.22Q26.92 5.08 26.87 5.98L26.54 11.75Q26.49 12.65 25.59 12.77L19.49 13.58Q18.60 13.70 18.61 12.80z"/></svg><span class="zr-wm"><b>Земобзор</b></span></a><nav aria-label="Разделы"><div class="zr-ni"><a href="https://zemobzor.ru/map" data-zr-menu="Карта">Карта</a></div><div class="zr-ni zr-has"><a class="zr-nh" role="button" tabindex="0" aria-haspopup="true" data-zr-menu="Проверить">Проверить</a><div class="zr-dd" role="menu" aria-label="Проверить"><a class="zr-di" role="menuitem" href="proverka-uchastka.html" data-zr-menu="Проверить" data-zr-item="Участок"><span class="zr-di-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="zr-di-tx"><b>Участок</b><small>по Кадастровому номеру</small></span></a><a class="zr-di" role="menuitem" href="https://zemobzor.ru/proverka-prodavca" data-zr-menu="Проверить" data-zr-item="Продавца"><span class="zr-di-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span class="zr-di-tx"><b>Продавца</b><small>на благонадёжность</small></span></a></div></div><div class="zr-ni"></div><div class="zr-ni zr-has"><a class="zr-nh" role="button" tabindex="0" aria-haspopup="true" data-zr-menu="Статистика">Статистика</a><div class="zr-dd" role="menu" aria-label="Статистика"><a class="zr-di" role="menuitem" href="https://zemobzor.ru/statistika/torgi" data-zr-menu="Статистика" data-zr-item="Торги государства"><span class="zr-di-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l5 5-3 3-5-5z"/><path d="M11.5 11.5 4 19l2 2 7.5-7.5M15 21h6"/></svg></span><span class="zr-di-tx"><b>Торги государства</b><small>цены и число торгов по районам</small></span></a><a class="zr-di" role="menuitem" href="https://zemobzor.ru/deals" data-zr-menu="Статистика" data-zr-item="Сделки Росреестра"><span class="zr-di-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="zr-di-tx"><b>Сделки Росреестра</b><small>цены и число сделок по кварталам</small></span></a></div></div><div class="zr-ni"><a href="https://zemobzor.ru/zempass" data-zr-menu="Земпаспорт">Земпаспорт</a></div><div class="zr-ni"><a href="https://zemobzor.ru/zhurnal/" data-zr-menu="Журнал">Журнал</a></div></nav><a class="zr-top-in" href="https://zemobzor.ru/login" data-zr-menu="Войти">Войти</a></header>
+<main>
+<div class="wrap journey service atlas"><nav class="trail" aria-label="Хлебные крошки"><a href="d.html">Главная</a> / Земельный атлас</nav><section class="serviceIntro"><h1>Земельный атлас</h1><p>Где искать участок под дом? Сравните цены в четырёх областях, затем выберите район и откройте предложения на карте.</p></section><h2>Сколько стоит земля</h2><p class="caption">ИЖС от 8 до 12 соток, не включая 12. IV квартал 2025 — III квартал 2026.</p><a href="atlas-50.html" class="entry" data-price="2054292"><strong>Московская область →<span class="track"><i style="width:100.00%"></i></span></strong><span>2 054 292 ₽<small>за участок</small></span><span>221 751 ₽<small>за сотку</small></span><span>5 544<small>с ценой: 4 094</small></span></a><a href="atlas-66.html" class="entry" data-price="697571"><strong>Свердловская область →<span class="track"><i style="width:33.96%"></i></span></strong><span>697 571 ₽<small>за участок</small></span><span>70 707 ₽<small>за сотку</small></span><span>4 639<small>с ценой: 3 593</small></span></a><a href="atlas-47.html" class="entry" data-price="1757500"><strong>Ленинградская область →<span class="track"><i style="width:85.55%"></i></span></strong><span>1 757 500 ₽<small>за участок</small></span><span>178 917 ₽<small>за сотку</small></span><span>4 318<small>с ценой: 3 551</small></span></a><a href="atlas-40.html" class="entry" data-price="650000"><strong>Калужская область →<span class="track"><i style="width:31.64%"></i></span></strong><span>650 000 ₽<small>за участок</small></span><span>70 353 ₽<small>за сотку</small></span><span>1 988<small>с ценой: 1 704</small></span></a><p class="caption">Медианы по сделкам Росреестра без оптовых записей и выявленных пар с домом. Цена участка и сотки рассчитана отдельно. Длина линии показывает цену участка. Справа — число сделок и сколько из них с ценой. Срез на 12.12.2026.</p><div class="caseactions"><a class="save" href="obzor-rayona.html?places=50,66,47,40&amp;kind=1">Сравнить ИЖС всех площадей →</a></div></div>
+</main><footer class="zr zr-foot"><div class="zr-foot-in"><div class="zr-foot-cols"><div><h3>Сервисы</h3><a href="podbor-uchastka.html" data-zr-foot="Сервисы">Подобрать участок</a><a href="ocenka-uchastka.html" data-zr-foot="Сервисы">Оценить участок</a><a href="proverka-uchastka.html" data-zr-foot="Сервисы">Проверить участок</a><a href="https://zemobzor.ru/proverka-prodavca" data-zr-foot="Сервисы">Проверить продавца</a><a href="obzor-rayona.html" data-zr-foot="Сервисы">Сравнить места</a></div><div><h3>Карта и статистика</h3><a href="https://zemobzor.ru/map" data-zr-foot="Карта и статистика">Карта участков</a><a href="https://zemobzor.ru/deals" data-zr-foot="Карта и статистика">Сделки Росреестра</a><a href="https://zemobzor.ru/statistika/torgi" data-zr-foot="Карта и статистика">Торги государства</a><a href="https://zemobzor.ru/map#platform=tb" data-zr-foot="Карта и статистика">Торги по банкротству</a></div><div><h3>Земельный атлас</h3><a class="save" href="atlas-50.html">Московская область</a><a class="save" href="atlas-66.html">Свердловская область</a><a class="save" href="atlas-47.html">Ленинградская область</a><a class="save" href="atlas-40.html">Калужская область</a><a class="save" href="atlas.html">Сравнить области →</a></div><div><h3>О Земобзоре</h3><a href="https://zemobzor.ru/about" data-zr-foot="О Земобзоре">О сервисе</a><a href="https://zemobzor.ru/dlya-kogo" data-zr-foot="О Земобзоре">Для кого</a><a href="https://zemobzor.ru/zempass" data-zr-foot="О Земобзоре">Земпаспорт регионов</a><a href="https://zemobzor.ru/zhurnal/" data-zr-foot="О Земобзоре">Журнал</a></div><div class="zr-foot-docs"><h3>Документы</h3><a href="https://zemobzor.ru/tarify">Тарифы</a><a href="https://zemobzor.ru/oferta">Оферта</a><a href="https://zemobzor.ru/privacy">Политика конфиденциальности</a><a href="https://zemobzor.ru/static/docs/soglasie-posetiteley-sayta.html">Согласие на обработку персональных данных</a><a href="https://zemobzor.ru/kontakty">Контакты и реквизиты</a></div></div><div class="zr-foot-bot"><span class="zr-foot-l"><a class="brand sm" href="d.html" aria-label="Земобзор, на главную"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.2" class="mk-bg"/><path class="mk-fld" d="M5.26 9.37Q5.19 8.47 6.08 8.34L16.27 6.74Q17.16 6.61 17.16 7.51L17.17 14.44Q17.17 15.34 18.06 15.22L25.51 14.27Q26.40 14.15 26.35 15.05L25.80 24.64Q25.75 25.54 24.86 25.62L7.57 27.16Q6.67 27.24 6.60 26.34z"/><path class="mk-acc" d="M18.65 7.27Q18.66 6.37 19.55 6.23L26.03 5.22Q26.92 5.08 26.87 5.98L26.54 11.75Q26.49 12.65 25.59 12.77L19.49 13.58Q18.60 13.70 18.61 12.80z"/></svg><span class="zr-wm"><b>Земобзор</b></span></a><span>© 2026 ИП&nbsp;Малых Д.&nbsp;Д.</span><a href="https://t.me/profit_investland">Канал в Telegram</a></span><span data-zr-cookie hidden></span></div></div></footer>
+</body></html>

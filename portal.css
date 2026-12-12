@@ -143,3 +143,5 @@
 .service .guide+.guide{margin-top:0}
 @media(max-width:900px){.home .zr-foot-cols,.service .facts4{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.home .zr-foot-cols{grid-template-columns:1fr;gap:24px}.service .facts4{grid-template-columns:1fr}.facts4 div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}.facts4 dd{font-size:16px}}
+
+@media(min-width:901px){.home .zr-foot-cols{grid-template-columns:repeat(4,1fr) 1.2fr;gap:20px}}
